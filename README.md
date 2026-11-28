@@ -12,11 +12,18 @@ Kahoot-style couples trivia for game night. One file, `index.html`, served by Gi
 2. Tap Share invite link and send it to the group. Each couple joins on one phone with a team name.
 3. Tap Start now. Tap Next question after each reveal.
 
+## How a game works
+
+- Each round the wheel spins and lands on one of six categories: History, Geography, Science, Sports, Entertainment, Throwback.
+- Every game pulls a fresh mix from the question bank and avoids questions that host phone has already used.
+- Crown rounds: the team in last place picks the category.
+
 ## Scoring
 
 - Right answer: 1000 points at the instant the question opens, sliding to 500 at the buzzer. Wrong or no answer: 0.
+- A right answer earns that category's badge. Collecting all six badges is worth a 1500 bonus.
 - The last question is worth double.
 
 ## Editing questions
 
-Edit `QUESTIONS` in `index.html`. Correct answers are in `KEY`, one digit per question (0 = first choice listed), base64 encoded. Run `btoa("...")` in a browser console to make a new one.
+Edit `BANK` in `index.html`, one list per category in the order of `CATS`. Correct answers are in `BK`, one base64 string per category with one digit per question (0 = first choice listed). Run `btoa("...")` in a browser console to make a new one.
