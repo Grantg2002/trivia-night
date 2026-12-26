@@ -43,5 +43,16 @@ async function fit(w,h){const f=frame("index.html?demo=1",w,h,.4);await until(()
  for(let c=0;c<6;c++)for(let q=0;q<12;q++)for(const st of ["question","reveal"]){E(f,`store.tx(code,m=>({...m,crowns:[],auto:null,plan:"${c}${q.toString(36)}".repeat(72),q:24,timer:900,status:"${st}",qStart:Date.now()-500,revealedAt:Date.now()}))`);await chk(st+" "+c+","+q);}
  for(const st of ["break","final"]){E(f,`store.tx(code,m=>({...m,q:${st==="break"?24:72},status:"${st}"}))`);await wait(700);await chk(st);}
  log("FIT "+w+"x"+h+": "+n+" screens, "+bad+" with a problem");}
-if(P.get("fit"))P.get("fit").split(";").forEach(x=>{const[w,h]=x.split("x");fit(+w,+h)});else if(P.get("all"))P.get("all").split(";").forEach(x=>{const[at,q,m]=x.split(":");still(+P.get("w"),+P.get("h"),+(P.get("s")||1),m||"screen",q||"wreath",at)});else if(P.get("live"))live(P.get("live"));else still(+P.get("w"),+P.get("h"),+(P.get("s")||1),P.get("m")||"screen",P.get("q")||"wreath",P.get("at")||"q");
+async function setup(){const out=[];for(const [w,h,sz] of [[1366,650,24],[1366,650,36],[1366,650,0],[390,700,-1]]){const f=frame("index.html",w,h,w>500?.6:.8);await wait(2500);const db={};
+ f.contentWindow.fetch=async(u,o)=>{const b=JSON.parse(o.body),c=b.p_code;let r={now:Date.now()+37,data:db[c]?JSON.parse(JSON.stringify(db[c])):null};
+  if(u.endsWith("trivia_patch")){const g=db[c]=db[c]||{};for(const k in b.p_patch){const p=k.split("/");let x=g;for(const s of p.slice(0,-1))x=x[s]=x[s]||{};x[p[p.length-1]]=b.p_patch[k];}r={ok:true};}
+  if(u.endsWith("trivia_cas_meta")){const g=db[c];if(g&&g.meta.status===b.p_status&&g.meta.q===b.p_q)g.meta=b.p_meta;r={ok:true};}
+  return new Response(JSON.stringify(r),{headers:{"Content-Type":"application/json"}});};
+ log("home "+w+": "+[...f.contentDocument.querySelectorAll(".btn")].map(b=>b.textContent).join(" | "));
+ if(sz<0)continue;click(f,"[data-act=hostOn]");await wait(400);log("on by default: "+[...f.contentDocument.querySelectorAll(".chip.on")].map(b=>b.textContent).join(" | "));if(!sz)continue;
+ click(f,`[data-act=rounds][data-v="${sz}"]`);await wait(200);for(let i=0;i<3;i++)click(f,"[data-act=create]");await wait(1500);
+ const c=Object.keys(db);log("games made "+c.length+", size "+db[c[0]].meta.size+", plan questions "+new Set(db[c[0]].meta.plan.match(/../g)).size+", code on screen "+f.contentDocument.body.textContent.includes(c[0]));
+ if(sz===36){db[c[0]].players={a:{name:"Sam + Alex",team:"Team A",joined:1}};await wait(1200);f.contentDocument.dispatchEvent(new f.contentWindow.KeyboardEvent("keydown",{key:" ",bubbles:true}));await wait(1500);log("after Space: "+db[c[0]].meta.status+" "+(f.contentDocument.querySelector(".pill")||{}).textContent);}}
+ log("SETUP DONE");}
+if(P.has("setup"))setup();else if(P.get("fit"))P.get("fit").split(";").forEach(x=>{const[w,h]=x.split("x");fit(+w,+h)});else if(P.get("all"))P.get("all").split(";").forEach(x=>{const[at,q,m]=x.split(":");still(+P.get("w"),+P.get("h"),+(P.get("s")||1),m||"screen",q||"wreath",at)});else if(P.get("live"))live(P.get("live"));else still(+P.get("w"),+P.get("h"),+(P.get("s")||1),P.get("m")||"screen",P.get("q")||"wreath",P.get("at")||"q");
 </script></body></html>
