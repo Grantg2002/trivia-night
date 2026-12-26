@@ -30,7 +30,7 @@ async function live(code){const T0=Date.now(),n=["Sleigh All Day","Yule Be Sorry
    if(P.get("hold")===st.slice(5))await wait(6000);key("ArrowRight");await wait(1200);continue;}
   if(st.startsWith("pick")){for(const f of ph){const b=[...f.contentDocument.querySelectorAll("[data-act=pickCat]")];if(b.length){await wait(400);b[Math.floor(Math.random()*b.length)].click();picks++;await wait(1200);}}}
   if(st.startsWith("question")&&!seen.has(st)){if(!E(tv,"started()")){if(seen.size>=slow)E(tv,"if(g.meta.qStart-store.now()>1500)store.tx(code,m=>({...m,qStart:store.now()+900}))");await wait(300);continue;}
-   seen.add(st);qs.add(E(tv,"PLAN[g.meta.q-1].join()"));const k=E(tv,"KEY[g.meta.q-1]");await until(()=>ph.every(f=>E(f,"phase()")===E(tv,"phase()")),3000);
+   seen.add(st);qs.add(E(tv,"PLAN[g.meta.q-1].join()"));const k=E(tv,"KEY[g.meta.q-1]");await until(()=>ph.every(f=>E(f,"phase()")===E(tv,"phase()")&&f.contentDocument.querySelector("[data-act=answer]")),3000);
    for(let i=0;i<5;i++){if(seen.size===5&&i===4)continue;await wait(60);click(ph[i],`[data-act=answer][data-v="${Math.random()<.45+i*.1?k:Math.floor(Math.random()*4)}"]`);}
    if(!await until(()=>E(tv,"g.meta.status!=='question'"),22000))stuck++;await wait(500);done++;if(done%12===0)log("q"+done+" done, stuck "+stuck+", "+Math.round((Date.now()-T0)/1000)+"s");if(seen.size>slow)key("Enter");}
   await wait(120);}

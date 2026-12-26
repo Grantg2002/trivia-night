@@ -389,7 +389,7 @@ function supaStore(){
       const loop = () => pull(code).catch(() => {}).then(() => setTimeout(loop, document.hidden ? 2500 : 700)); loop(); },
     taken: code => rpc("trivia_get", {p_code: code}).then(r => !!r.data),
     exists: code => rpc("trivia_get", {p_code: code}).then(r => !!(r.data && r.data.meta && r.data.meta.ed === "xmas")),
-    update: (code, patch) => rpc("trivia_patch", {p_code: code, p_patch: patch}).then(() => subs[code] && pull(code)).catch(() => {}),
+    update: (code, patch, left = 2) => rpc("trivia_patch", {p_code: code, p_patch: patch}).then(() => { subs[code] && pull(code).catch(() => {}); }, () => left > 0 ? new Promise(r => setTimeout(r, 500)).then(() => store.update(code, patch, left - 1)) : undefined),
     tx(code, fn){ const m = cache[code] && cache[code].meta; if (!m) return Promise.resolve(); const r = fn({...m}); if (!r) return Promise.resolve();
       return rpc("trivia_cas_meta", {p_code: code, p_status: m.status, p_q: m.q, p_meta: r}).then(() => pull(code)).catch(() => {}); }
   };
