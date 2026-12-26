@@ -43,7 +43,7 @@ async function fit(w,h){const f=frame("index.html?demo=1",w,h,.4);await until(()
  for(let c=0;c<6;c++)for(let q=0;q<12;q++)for(const st of ["question","reveal"]){E(f,`store.tx(code,m=>({...m,crowns:[],auto:null,plan:"${c}${q.toString(36)}".repeat(72),q:24,timer:900,status:"${st}",qStart:Date.now()-500,revealedAt:Date.now()}))`);await chk(st+" "+c+","+q);}
  for(const st of ["break","final"]){E(f,`store.tx(code,m=>({...m,q:${st==="break"?24:72},status:"${st}"}))`);await wait(700);await chk(st);}
  log("FIT "+w+"x"+h+": "+n+" screens, "+bad+" with a problem");}
-async function setup(){const out=[];for(const [w,h,sz] of [[1366,650,24],[1366,650,36],[1366,650,0],[390,700,-1]]){const f=frame("index.html",w,h,w>500?.6:.8);await wait(2500);const db={};
+async function setup(){const out=[];for(const [w,h,sz] of [[1366,650,24],[1366,650,36],[1366,650,0],[390,700,-1]]){const f=frame("index.html?a=1",w,h,w>500?.6:.8);await wait(2500);const db={};
  f.contentWindow.fetch=async(u,o)=>{const b=JSON.parse(o.body),c=b.p_code;let r={now:Date.now()+37,data:db[c]?JSON.parse(JSON.stringify(db[c])):null};
   if(u.endsWith("trivia_patch")){const g=db[c]=db[c]||{};for(const k in b.p_patch){const p=k.split("/");let x=g;for(const s of p.slice(0,-1))x=x[s]=x[s]||{};x[p[p.length-1]]=b.p_patch[k];}r={ok:true};}
   if(u.endsWith("trivia_cas_meta")){const g=db[c];if(g&&g.meta.status===b.p_status&&g.meta.q===b.p_q)g.meta=b.p_meta;r={ok:true};}
