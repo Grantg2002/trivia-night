@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Layout check</title><style>body{margin:0;background:#333;color:#fff;font:14px sans-serif}iframe{border:0;transform-origin:0 0;display:block}#w{display:flex;flex-wrap:wrap;gap:8px;padding:4px}</style></head><body><div id="w"></div><pre id="log"></pre><script>
+const P=new URLSearchParams(location.search),log=t=>{document.getElementById("log").textContent+=t+"\n"};
+const F=[];function frame(src,w,h,s){const d=document.createElement("div");d.style.cssText=`width:${w*s}px;height:${h*s}px;overflow:hidden`;const f=document.createElement("iframe");f.width=w;f.height=h;f.style.transform=`scale(${s})`;f.src=src;d.appendChild(f);document.getElementById("w").appendChild(d);F.push(f);f.addEventListener("load",()=>{f.contentWindow.addEventListener("error",e=>log("ERROR "+e.message));});return f;}
+const E=(f,x)=>f.contentWindow.eval(x),wait=ms=>new Promise(r=>setTimeout(r,ms)),click=(f,q)=>{const b=f.contentDocument.querySelector(q);if(b)b.click();return !!b;};
+const until=async(fn,ms=30000)=>{const t=Date.now();while(Date.now()-t<ms){try{if(fn())return true}catch(e){}await wait(100)}return false};
+// one frame, preview game, stopped at a chosen moment
+async function still(w,h,s,mode,want,stage){const f=frame("index.html?demo=1",w,h,s);await until(()=>E(f,"typeof store")==="object");
+ if(stage==="home")return;click(f,`[data-v=${mode}]`);await wait(500);if(stage==="lobby")return;
+ E(f,`{let r=[0,0];BANK.forEach((q,ci)=>q.forEach((x,qi)=>{if(x.img===${JSON.stringify(want)}||x.emo===${JSON.stringify(want)}||x.card===${JSON.stringify(want)}||x.q.startsWith(${JSON.stringify(want)}))r=[ci,qi]}));store.tx(code,m=>({...m,plan:[r,...m.plan.slice(1)]}))}`);
+ await wait(300);click(f,"[data-act=start]");await wait(400);
+ const hold=()=>{F.hold=1;const real=f.contentWindow.Date.now;const t=real();f.contentWindow.Date.now=()=>t;};
+ if(stage==="wheel"){await wait(6400);hold();return;}
+ await until(()=>E(f,"g.meta.status==='question'&&store.now()>=g.meta.qStart+600"));if(stage==="q"){hold();return;}
+ if(mode==="phone"){click(f,".ans");await wait(700);if(stage==="locked"){hold();return;}}
+ await until(()=>E(f,"g.meta.status==='reveal'"));if(stage==="reveal")return;
+ E(f,"store.tx(code,m=>({...m,q:m.plan.length,status:'final'}))");}
+// a real game: one TV and five phones on the live backend
+async function live(code){const n=["Sleigh All Day","Yule Be Sorry","Elf Yourself","Naughty List","Merry Quizmas"];const tv=frame("index.html?g="+code+"&host=1",844,360,.9);const ph=n.map(()=>frame("index.html?g="+code,390,664,.42));
+ await wait(4000);const loads=ph.map(f=>f.contentDocument.querySelector("#newTeam")!==null);log("join pages "+loads);
+ for(let i=0;i<5;i++){const d=ph[i].contentDocument;d.querySelector("#newTeam").value=n[i];d.querySelector("#name").value="Pair "+(i+1);for(let k=0;k<4;k++)click(ph[i],"[data-act=join]");await wait(300);}
+ await wait(2500);log("players "+E(tv,"Object.keys(g.players||{}).length")+" (want 5)");click(tv,"[data-act=start]");let rounds=0,seen=new Set(),picks=0;
+ const total=E(tv,"g.meta.plan.length");
+ while(true){let st;try{st=E(tv,"g.meta.status+g.meta.q")}catch(e){st=""}
+  if(st.startsWith("final"))break;
+  if(st.startsWith("pick")){for(const f of ph)if(f.contentDocument.querySelector("[data-act=pickCat]")){await wait(800);if(click(f,`[data-act=pickCat][data-v="${Math.floor(Math.random()*6)}"]`))picks++;await wait(1500);}}
+  if(st.startsWith("question")&&!seen.has(st)&&E(tv,"started()")){seen.add(st);const key=E(tv,"KEY[g.meta.q-1]"),over=E(tv,"document.documentElement.scrollHeight-innerHeight");if(over>2)log(st+" TV question overflows "+over);
+   for(let i=0;i<5;i++){if(seen.size===3&&i===4)continue;await wait(250+Math.random()*500);const c=Math.random()<.45+i*.1?key:Math.floor(Math.random()*4);click(ph[i],`[data-act=answer][data-v="${c}"]`);}
+   const ok=await until(()=>E(tv,"g.meta.status==='reveal'"),22000);await wait(900);const o2=E(tv,"document.documentElement.scrollHeight-innerHeight"),n2=E(tv,"Object.keys((g.answers||{})['q'+g.meta.q]||{}).length");rounds++;log("round "+rounds+(ok?"":" STUCK")+" answers "+n2+(o2>2?" reveal overflows "+o2:""));click(tv,"[data-act=next]");}
+  await wait(200);}
+ const sc=f=>JSON.stringify(E(f,"standings(g).map(t=>[t.team,t.total])"));await wait(1500);log("DONE rounds "+rounds+" of "+total+", crown picks "+picks);log("TV "+sc(tv));log("all phones agree "+ph.every(f=>sc(f)===sc(tv)));}
+if(P.get("live"))live(P.get("live"));else still(+P.get("w"),+P.get("h"),+(P.get("s")||1),P.get("m")||"screen",P.get("q")||"wreath",P.get("at")||"q");
+</script></body></html>
