@@ -28,5 +28,11 @@ async function live(code){const n=["Sleigh All Day","Yule Be Sorry","Elf Yoursel
    const ok=await until(()=>E(tv,"g.meta.status==='reveal'"),22000);await wait(900);const o2=E(tv,"document.documentElement.scrollHeight-innerHeight"),n2=E(tv,"Object.keys((g.answers||{})['q'+g.meta.q]||{}).length");rounds++;log("round "+rounds+(ok?"":" STUCK")+" answers "+n2+(o2>2?" reveal overflows "+o2:""));click(tv,"[data-act=next]");}
   await wait(200);}
  const sc=f=>JSON.stringify(E(f,"standings(g).map(t=>[t.team,t.total])"));await wait(1500);log("DONE rounds "+rounds+" of "+total+", crown picks "+picks);log("TV "+sc(tv));log("all phones agree "+ph.every(f=>sc(f)===sc(tv)));}
-if(P.get("all"))P.get("all").split(";").forEach(x=>{const[at,q,m]=x.split(":");still(+P.get("w"),+P.get("h"),+(P.get("s")||1),m||"screen",q||"wreath",at)});else if(P.get("live"))live(P.get("live"));else still(+P.get("w"),+P.get("h"),+(P.get("s")||1),P.get("m")||"screen",P.get("q")||"wreath",P.get("at")||"q");
+async function fit(w,h){const f=frame("index.html?demo=1",w,h,.5);await until(()=>E(f,"typeof store")==="object");click(f,"[data-v=screen]");await wait(500);let bad=0,n=0;
+ E(f,"window.botsOff=bots;bots=()=>{}");
+ for(let c=0;c<6;c++)for(let q=0;q<12;q++)for(const st of ["question","reveal"]){E(f,`store.tx(code,m=>({...m,auto:null,plan:[[${c},${q}],[0,0]],q:1,timer:900,status:"${st}",qStart:Date.now()-500,revealedAt:Date.now()}))`);await wait(35);
+  const o=E(f,`(()=>{const H=innerHeight,W=innerWidth;let b=0,t=0,x=0;document.querySelectorAll("#app .prompt,#app .pic,#app .ans,#app .fact,#app .rank,#app .timer").forEach(e=>{const r=e.getBoundingClientRect();b=Math.max(b,r.bottom-H);t=Math.max(t,-r.top);x=Math.max(x,r.right-W,e.scrollWidth-e.clientWidth-1)});return [Math.round(b),Math.round(t),Math.round(x)]})()`);n++;
+  if(o.some(v=>v>1)){bad++;log(w+"x"+h+" "+st+" "+c+","+q+" bottom "+o[0]+" top "+o[1]+" right "+o[2]);}}
+ log("FIT "+w+"x"+h+": "+n+" screens checked, "+bad+" cut off");}
+if(P.get("fit"))P.get("fit").split(";").forEach(x=>{const[w,h]=x.split("x");fit(+w,+h)});else if(P.get("all"))P.get("all").split(";").forEach(x=>{const[at,q,m]=x.split(":");still(+P.get("w"),+P.get("h"),+(P.get("s")||1),m||"screen",q||"wreath",at)});else if(P.get("live"))live(P.get("live"));else still(+P.get("w"),+P.get("h"),+(P.get("s")||1),P.get("m")||"screen",P.get("q")||"wreath",P.get("at")||"q");
 </script></body></html>

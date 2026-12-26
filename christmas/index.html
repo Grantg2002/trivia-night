@@ -191,22 +191,22 @@ body.lit #lights{display:flex}
 }
 /* the host phone turned sideways: this is what fills the TV */
 @media (orientation:landscape) and (max-height:500px){
- body.screen #app{max-width:none;min-height:0;height:100vh;height:100dvh;padding:8px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));gap:6px;justify-content:center}
+ body.screen{overflow:hidden} body.screen #app{max-width:none;min-height:0;height:100vh;height:100dvh;padding:8px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));gap:6px;justify-content:center}
  body.screen .top{position:fixed;top:8px;left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right));z-index:3} body.screen .pill{font-size:11px;padding:4px 10px}
  body.screen .split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:26px}
- body.screen .split.spin{margin-top:8px}
+ body.screen .split.spin{margin-top:4px} body.screen .spin .col{overflow:visible}
  body.screen .col{gap:8px}
  body.screen .timer{gap:14px} body.screen .ringwrap{width:64px;height:64px;transform:none;margin:0} body.screen .ringwrap svg{width:64px;height:64px} body.screen .ringwrap svg circle{transform-origin:center}
  body.screen .ringwrap .n{font-size:26px} body.screen .worth b{font-size:24px} body.screen .worth small{font-size:9px}
  body.screen .prompt{font-size:19px;line-height:1.2;padding:0} body.screen .rvl .prompt{font-size:15px}
- body.screen .pic{padding:4px} body.screen .pic svg{max-height:36vh} body.screen .pic.card{min-height:80px;font-size:52px} body.screen .pic.emo{font-size:46px}
+ body.screen .pic{padding:4px} body.screen .pic svg{max-height:36vh} body.screen .pic.card{min-height:80px;font-size:52px} body.screen .pic.emo{font-size:40px;min-height:64px;white-space:nowrap}
  body.screen .answers{grid-template-columns:1fr;gap:8px} body.screen .ans{font-size:17px;padding:10px 12px;border-radius:11px} body.screen .ans b{width:28px;height:28px;font-size:14px} body.screen .ans em{font-size:16px} body.screen .ans span small{font-size:11px;margin-top:1px}
  body.screen .rvl .answers{gap:6px} body.screen .rvl .ans{padding:5px 10px;font-size:14px} body.screen .rvl .ans b{width:22px;height:22px;font-size:12px}
  body.screen .fact{font-size:12.5px;line-height:1.3} body.screen .note{font-size:12px} body.screen .caught{padding:4px 8px;font-size:12px;border-radius:9px} body.screen .result{font-size:20px}
  body.screen .label{margin:0!important;font-size:10px} body.screen .card{padding:6px 12px}
  body.screen .rank{padding:4px 2px;gap:8px} body.screen .rank .pos{width:22px;height:22px;font-size:12px} body.screen .rank .mv{width:26px;font-size:11px} body.screen .rank .who div{font-size:13px;line-height:1.15} body.screen .rank .who small{display:none} body.screen .rank .pts{font-size:14px;line-height:1.1} body.screen .rank .pts small{font-size:10px}
  body.screen .badges{margin-top:3px} body.screen .badge{min-width:22px;height:13px;font-size:8px} body.screen .badges.big .badge{min-width:44px;height:28px;font-size:13px}
- body.screen .wheelwrap{width:min(78vh,300px);margin:12px auto 0} body.screen .catname{font-size:40px} body.screen .ready{font-size:72px;min-height:72px}
+ body.screen .wheelwrap{width:min(72vh,300px);margin:10px auto 0} body.screen .catname{font-size:40px} body.screen .ready{font-size:72px;min-height:72px}
  body.screen .logo{font-size:30px;margin:26px 0 0} body.screen .sub{font-size:14px} body.screen .bigcode{font-size:70px;line-height:1} body.screen .team{padding:7px 12px} body.screen .team h3{font-size:15px;margin:0} body.screen .team small{font-size:12px}
  body.screen .podium div{font-size:15px;padding:8px 4px} body.screen .podium small{font-size:12px} body.screen .podium i{font-size:22px} body.screen .podium .p1{height:128px} body.screen .podium .p2{height:100px} body.screen .podium .p3{height:78px}
  body.screen .hostbar{background:none;left:auto;right:max(20px,env(safe-area-inset-right));padding:0;bottom:8px;opacity:.9} body.screen .hostbar .in{width:auto} body.screen .hostbar .btn{font-size:12px;padding:7px 14px;border-radius:9px;width:auto}
