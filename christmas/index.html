@@ -174,19 +174,22 @@ body.lit #lights{display:flex}
 @media (min-width:860px) and (min-height:501px){
  body.screen #app{max-width:min(94vw,1500px);padding-bottom:84px;justify-content:center}
  body.screen .top{position:fixed;left:3vw;right:3vw;top:22px}
- body.screen .split{gap:3vh}
- body.screen .split.rvl,body.screen .split.lob{display:grid;grid-template-columns:1.05fr 1fr;gap:3vw;align-items:center}
- body.screen .split.rvl .answers{grid-template-columns:1fr}
+ body.screen .split{display:grid;grid-template-columns:1.05fr 1fr;gap:3vw;align-items:center} body.screen .col{gap:clamp(10px,2vh,26px)}
+ body.screen .answers{grid-template-columns:1fr;gap:clamp(8px,1.6vh,18px)}
+ body.screen .demo{position:fixed;left:3vw;bottom:22px;z-index:3}
+ body.screen .hostbar{background:none;left:auto;right:3vw;padding:0;bottom:18px} body.screen .hostbar .in{width:auto} body.screen .hostbar .btn{width:auto;font-size:17px;padding:12px 26px}
+ body.screen .wheelwrap{width:min(66vh,40vw)} body.screen .catname{font-size:clamp(44px,8vh,90px)} body.screen .ready{font-size:clamp(80px,16vh,170px);min-height:16vh}
+ body.screen .podium .p1{height:34vh} body.screen .podium .p2{height:26vh} body.screen .podium .p3{height:20vh}
  body.screen .rvl .prompt{font-size:clamp(24px,3.6vh,42px)} body.screen .prompt{font-size:clamp(28px,4.6vh,52px)}
  body.screen .fact{font-size:clamp(18px,2.7vh,30px)}
  body.screen .ans{font-size:clamp(20px,3vh,36px);padding:clamp(12px,1.9vh,24px) 20px}
- body.screen .pic svg{max-height:32vh} body.screen .pic.card{min-height:24vh} body.screen .pic.emo{font-size:clamp(70px,14vh,150px)}
+ body.screen .pic svg{max-height:36vh} body.screen .pic.card{min-height:24vh} body.screen .pic.emo{font-size:clamp(70px,14vh,150px)}
  body.screen .rank{padding:clamp(6px,1.2vh,14px) 4px}
  body.screen .logo{font-size:clamp(44px,8vh,86px);margin:10px 0 0}
 }
 /* the host phone turned sideways: this is what fills the TV */
 @media (orientation:landscape) and (max-height:500px){
- body.screen #app{max-width:none;min-height:100vh;min-height:100dvh;padding:8px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));gap:6px;justify-content:center}
+ body.screen #app{max-width:none;min-height:0;height:100vh;height:100dvh;padding:8px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));gap:6px;justify-content:center}
  body.screen .top{position:fixed;top:8px;left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right));z-index:3} body.screen .pill{font-size:11px;padding:4px 10px}
  body.screen .split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:26px}
  body.screen .split.spin{margin-top:8px}
@@ -206,6 +209,7 @@ body.lit #lights{display:flex}
  body.screen .podium div{font-size:15px;padding:8px 4px} body.screen .podium small{font-size:12px} body.screen .podium i{font-size:22px} body.screen .podium .p1{height:128px} body.screen .podium .p2{height:100px} body.screen .podium .p3{height:78px}
  body.screen .hostbar{background:none;left:auto;right:max(20px,env(safe-area-inset-right));padding:0;bottom:8px;opacity:.9} body.screen .hostbar .in{width:auto} body.screen .hostbar .btn{font-size:12px;padding:7px 14px;border-radius:9px;width:auto}
  body.screen .btn.small{padding:8px;font-size:13px} body.screen .demo{display:none}
+  body.screen .lob .col:first-child .dots{margin:4px 0!important} body.screen .lob .note{display:none} body.screen .lob [data-act=playToo]{display:none} body.screen .lob .card{padding:4px 10px} body.screen .lob .team{display:flex;justify-content:space-between;align-items:center;padding:5px 12px}
  #lights{height:22px} #lights i{width:7px;height:10px}
 }
 </style>
@@ -272,7 +276,7 @@ const BANK = [
   {"q": "Nativity scenes in Catalonia, Spain, hide a little man who is doing what?", "a": ["Pooping", "Picking his nose", "Stealing a gift", "Sleeping"], "f": "He's called the caganer, and he's supposed to bring good luck."},
   {"q": "People in this country's capital have a tradition of roller-skating to early Christmas church services. Which country is it?", "a": ["Ecuador", "Venezuela", "Bolivia", "Colombia"], "f": "Streets in Caracas get closed off for the skaters.", "img": "fl_ven"},
   {"q": "What do people in Oaxaca, Mexico, carve for a contest on this night?", "a": ["Coconuts", "Avocados", "Candles", "Radishes"], "f": "It's called the Night of the Radishes.", "card": "DEC 23"},
-  {"q": "A town in Sweden builds a giant straw one of these every year. What keeps happening to it?", "a": ["Moose eat it", "It falls in the river", "It gets stolen", "People burn it down"], "f": "It's the Gävle goat. About half of them have burned since 1966.", "img": "goat"},
+  {"q": "Every year a town in Sweden builds a giant one of these out of straw. What keeps happening to it?", "a": ["Moose eat it", "It falls in the river", "It gets stolen", "People burn it down"], "f": "It's the Gävle goat. About half of them have burned since 1966.", "img": "goat"},
   {"q": "Kids in this country get visits from the Yule Lads instead of one Santa. How many are there?", "a": ["24", "7", "13", "3"], "f": "They're Iceland's trolls, with names like Spoon Licker and Door Slammer.", "img": "fl_ice"},
   {"q": "Which country uses this postal code for letters to Santa?", "a": ["Canada", "Finland", "Australia", "United Kingdom"], "f": "Volunteers write back to the kids.", "card": "H0H 0H0"},
   {"q": "KFC is a big Christmas dinner in this country. Which one is it?", "a": ["New Zealand", "Vietnam", "Japan", "South Korea"], "f": "Families order their party barrels ahead of time.", "img": "japan"},
@@ -498,7 +502,7 @@ function vAnswers(reveal){
 const compact = () => !!(g.meta.tv && me());
 function vQuestion(){
   const m = g.meta, mine = myChoice(), cp = compact();
-  return `${vTop()}<div class="split"><div class="col"><div class="timer"><div class="ringwrap" id="rw"><svg width="104" height="104"><circle cx="52" cy="52" r="45" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle id="ring" cx="52" cy="52" r="45" fill="none" stroke="#22e58b" stroke-width="7" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="0"/></svg><div class="n" id="secs">${m.timer}</div></div><div class="worth"><small>${mine !== null ? "Locked in" : "Worth"}</small><b id="worth">${mine !== null ? "..." : 1000 * mult(m.q)}</b><small>points</small></div></div>
+  return `${vTop()}<div class="split"><div class="col"><div class="timer"><div class="ringwrap" id="rw"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle id="ring" cx="52" cy="52" r="45" fill="none" stroke="#22e58b" stroke-width="7" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="0"/></svg><div class="n" id="secs">${m.timer}</div></div><div class="worth"><small>${mine !== null ? "Locked in" : "Worth"}</small><b id="worth">${mine !== null ? "..." : 1000 * mult(m.q)}</b><small>points</small></div></div>
   ${cp ? (mine === null ? `<p class="note">Question is on the big screen</p>` : "") : `<h2 class="prompt">${esc(QUESTIONS[m.q-1].q)}</h2>${vImg(m.q)}`}</div><div class="col">${vAnswers(false)}
   ${mine !== null ? `<div class="wait"><div class="dots"><b></b><b></b><b></b></div><p>${cp ? "Locked in. Eyes on the screen." : "Locked in. Waiting for the other players"}</p></div>` : ""}<p class="note" id="done"></p></div></div>`;
 }
