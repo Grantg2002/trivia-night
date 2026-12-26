@@ -464,7 +464,7 @@ const $ = s => document.querySelector(s);
 function loadSess(){ const keep = sess.code === code ? sess : {}; try { sess = JSON.parse(localStorage.getItem("xt_" + code)) || keep; } catch(e) { sess = keep; } if (params.get("host")) sess.host = true; }
 function saveSess(){ sess.code = code; try { if (!DEMO) localStorage.setItem("xt_last", JSON.stringify({code, t: Date.now()})); localStorage.setItem("xt_" + code, JSON.stringify(sess)); } catch(e) {} }
 const me = () => g && g.players && sess.pid && g.players[sess.pid] ? g.players[sess.pid] : null;
-const started = () => g.meta.status !== "question" || store.now() >= g.meta.qStart;
+const started = () => { const m = g.meta, k = code + m.q; if (m.status !== "question" || ui.shown === k) return true; if (store.now() < m.qStart) return false; ui.shown = k; return true; };
 const myChoice = () => { const a = g.answers && g.answers[qk(g.meta.q)] && g.answers[qk(g.meta.q)][sess.pid]; return a ? a.c : (ui.pending && ui.pending.q === g.meta.q ? ui.pending.c : null); };
 
 function open(c){ code = c; loaded = false; g = null; loadSess();
@@ -703,7 +703,7 @@ const acts = {
     try { if (navigator.share) await navigator.share({title: GAME_TITLE, text, url}); else { await navigator.clipboard.writeText(url); ui.copied = true; setTimeout(() => { ui.copied = false; render(); }, 1800); } } catch(e) {} },
   async tvlink(){ try { await navigator.clipboard.writeText(location.origin + location.pathname + "?g=" + code + "&host=1"); ui.copiedTv = true; setTimeout(() => { ui.copiedTv = false; render(); }, 1800); } catch(e) {} },
   answer(v){ const m = g.meta; if (!me() || m.status !== "question" || !started() || myChoice() !== null) return;
-    const e = Math.round(store.now() - m.qStart); ui.pending = {q:m.q, c:+v};
+    const e = Math.max(0, Math.round(store.now() - m.qStart)); ui.pending = {q:m.q, c:+v};
     store.update(code, {["answers/" + qk(m.q) + "/" + sess.pid]: {c:+v, e}}); if (navigator.vibrate) navigator.vibrate(15); },
   pickCat(v){ const m = g.meta, pk = picker(); if (m.status !== "pick" || !me() || !pk || me().team !== pk.team) return;
     store.tx(code, x => x.status === "pick" && x.q === m.q ? startQ(x, +v) : undefined); },

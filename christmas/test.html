@@ -22,7 +22,7 @@ async function live(code){const T0=Date.now(),n=["Sleigh All Day","Yule Be Sorry
  const key=k=>tv.contentDocument.dispatchEvent(new tv.contentWindow.KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}));
  const reload=async f=>{const ss=E(f,"JSON.stringify(sess)");localStorage.setItem("xt_"+code,ss);f.contentWindow.location.reload();await wait(1500);return until(()=>E(f,"loaded&&!!g&&!!g.meta"),8000);};
  const sc=f=>E(f,"JSON.stringify(standings(g).map(t=>[t.team,t.total,t.set]))");
- key(" ");let done=0,seen=new Set(),qs=new Set(),picks=0,stuck=0,last="",sizes="";
+ key(" ");let done=0,seen=new Set(),qs=new Set(),picks=0,back=0,stuck=0,last="",sizes="";
  while(Date.now()-T0<1500000){let st="";try{st=E(tv,"g.meta.status+g.meta.q")}catch(e){}
   if(st.startsWith("final"))break;
   if(st.startsWith("break")&&last!==st){last=st;await wait(1500);const before=sc(tv),b=[];for(const f of [tv,ph[1],ph[3]])b.push(await reload(f));await wait(800);
@@ -31,10 +31,10 @@ async function live(code){const T0=Date.now(),n=["Sleigh All Day","Yule Be Sorry
   if(st.startsWith("pick")){for(const f of ph){const b=[...f.contentDocument.querySelectorAll("[data-act=pickCat]")];if(b.length){await wait(400);b[Math.floor(Math.random()*b.length)].click();picks++;await wait(1200);}}}
   if(st.startsWith("question")&&!seen.has(st)){if(!E(tv,"started()")){if(seen.size>=slow)E(tv,"if(g.meta.qStart-store.now()>1500)store.tx(code,m=>({...m,qStart:store.now()+900}))");await wait(300);continue;}
    seen.add(st);qs.add(E(tv,"PLAN[g.meta.q-1].join()"));const k=E(tv,"KEY[g.meta.q-1]");await until(()=>ph.every(f=>E(f,"phase()")===E(tv,"phase()")&&f.contentDocument.querySelector("[data-act=answer]")),3000);
-   for(let i=0;i<5;i++){if(seen.size===5&&i===4)continue;await wait(60);click(ph[i],`[data-act=answer][data-v="${Math.random()<.45+i*.1?k:Math.floor(Math.random()*4)}"]`);}
+   for(let i=0;i<5;i++){if(seen.size===5&&i===4)continue;await wait(60);const hit=click(ph[i],`[data-act=answer][data-v="${Math.random()<.45+i*.1?k:Math.floor(Math.random()*4)}"]`),late=E(ph[i],"Math.round(store.now()-g.meta.qStart)");if(late<0)back++;if(!hit||E(ph[i],"myChoice()")===null)log("MISS "+st+" phone "+(i+1)+" button "+hit+" phase "+E(ph[i],"phase()")+" clock "+late);}
    if(!await until(()=>E(tv,"g.meta.status!=='question'"),22000))stuck++;await wait(500);done++;if(done%12===0)log("q"+done+" done, stuck "+stuck+", "+Math.round((Date.now()-T0)/1000)+"s");if(seen.size>slow)key("Enter");}
   await wait(120);}
- await wait(1500);log("FINISHED "+done+" questions, "+qs.size+" different, crown picks "+picks+", stuck "+stuck+" in "+Math.round((Date.now()-T0)/1000)+"s");log("TV "+sc(tv));log("ALL PHONES AGREE "+ph.every(f=>sc(f)===sc(tv)));}
+ await wait(1500);log("FINISHED "+done+" questions, "+qs.size+" different, crown picks "+picks+", stuck "+stuck+", clock corrected back "+back+" times, in "+Math.round((Date.now()-T0)/1000)+"s");log("TV "+sc(tv));log("ALL PHONES AGREE "+ph.every(f=>sc(f)===sc(tv)));}
 async function fit(w,h){const f=frame("index.html?demo=1",w,h,.4);await until(()=>E(f,"typeof store")==="object");click(f,"[data-v=screen]");await wait(500);let bad=0,n=0;E(f,"bots=()=>{}");
  const chk=async name=>{await wait(35);const o=E(f,`(()=>{const H=innerHeight,W=innerWidth,mx=W>=860?W*.035:2,my=H>500&&W>=860?H*.035:2;let v=[1e9,1e9,1e9,1e9],over="";const R=[];document.querySelectorAll("#app .prompt,#app .pic,#app .ans,#app .fact,#app .rank,#app .timer,#app .pill,#app .btn,#app .qr,#app .bigcode,#app .logo,#app .team,#app .sub").forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||getComputedStyle(e).visibility==="hidden")return;v[0]=Math.min(v[0],r.top-my);v[1]=Math.min(v[1],W-mx-r.right);v[2]=Math.min(v[2],H-my-r.bottom);v[3]=Math.min(v[3],r.left-mx);if(e.scrollWidth>e.clientWidth+2&&e.clientWidth)over+=e.className+" ";});
   const hb=document.querySelector(".hostbar .btn");if(hb){const a=hb.getBoundingClientRect();document.querySelectorAll("#app .ans,#app .fact,#app .rank,#app .team").forEach(e=>{const r=e.getBoundingClientRect();if(r.right>a.left&&r.bottom>a.top+3&&r.top<a.bottom&&r.left<a.right)over+="under-button "})}return [...v.map(Math.round),over]})()`);n++;
