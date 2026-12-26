@@ -210,7 +210,8 @@ body.lit #lights{display:flex}
  body.screen .logo{font-size:30px;margin:26px 0 0} body.screen .sub{font-size:14px} body.screen .bigcode{font-size:70px;line-height:1} body.screen .team{padding:7px 12px} body.screen .team h3{font-size:15px;margin:0} body.screen .team small{font-size:12px}
  body.screen .podium div{font-size:15px;padding:8px 4px} body.screen .podium small{font-size:12px} body.screen .podium i{font-size:22px} body.screen .podium .p1{height:128px} body.screen .podium .p2{height:100px} body.screen .podium .p3{height:78px}
  body.screen .hostbar{background:none;left:auto;right:max(20px,env(safe-area-inset-right));padding:0;bottom:8px;opacity:.9} body.screen .hostbar .in{width:auto} body.screen .hostbar .btn{font-size:12px;padding:7px 14px;border-radius:9px;width:auto}
- body.screen .btn.small{padding:8px;font-size:13px} body.screen .demo{display:none}
+ body.screen .btn.small{padding:8px;font-size:13px} body.screen .demo,body.screen .lob .card{display:none}
+ body.screen:has(.podium) #app{padding-top:22px;gap:2px} body.screen:has(.podium) .logo{font-size:22px;margin:4px 0 0} body.screen:has(.podium) .sub{font-size:13px} body.screen:has(.podium) .split{margin-top:0} body.screen:has(.podium) .rank{padding:3px 2px} body.screen:has(.podium) .btn.small{padding:6px}
   body.screen .lob .col:first-child .dots{margin:4px 0!important} body.screen .lob .note{display:none} body.screen .lob [data-act=playToo]{display:none} body.screen .lob .card{padding:4px 10px} body.screen .lob .team{display:flex;justify-content:space-between;align-items:center;padding:5px 12px}
  #lights{height:22px} #lights i{width:7px;height:10px}
 }
