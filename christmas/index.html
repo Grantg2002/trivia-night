@@ -215,6 +215,15 @@ body.lit #lights{display:flex}
   body.screen .lob .col:first-child .dots{margin:4px 0!important} body.screen .lob .note{display:none} body.screen .lob [data-act=playToo]{display:none} body.screen .lob .card{padding:4px 10px} body.screen .lob .team{display:flex;justify-content:space-between;align-items:center;padding:5px 12px}
  #lights{height:22px} #lights i{width:7px;height:10px}
 }
+/* host phone held upright: keep all four answers above the button */
+@media (orientation:portrait) and (max-width:859px){
+ body.screen .split .col{gap:10px} body.screen .split{gap:10px}
+ body.screen .ringwrap{width:70px;height:70px} body.screen .ringwrap svg{width:70px;height:70px} body.screen .ringwrap .n{font-size:28px} body.screen .worth b{font-size:22px}
+ body.screen .prompt{font-size:20px} body.screen .pic svg{max-height:15vh} body.screen .pic.card{min-height:84px;font-size:50px}
+ body.screen .answers{gap:8px} body.screen .ans{padding:9px 12px;font-size:16px} body.screen .ans b{width:27px;height:27px;font-size:13px} body.screen .fact{font-size:14px}
+ body.screen .rank{padding:6px 2px} body.screen .rank .who small{display:none}
+ body.screen .hostbar .btn{padding:11px;font-size:16px} body.screen #app{padding-bottom:calc(74px + env(safe-area-inset-bottom));gap:10px}
+}
 </style>
 </head>
 <body>
