@@ -28,5 +28,5 @@ async function live(code){const n=["Sleigh All Day","Yule Be Sorry","Elf Yoursel
    const ok=await until(()=>E(tv,"g.meta.status==='reveal'"),22000);await wait(900);const o2=E(tv,"document.documentElement.scrollHeight-innerHeight"),n2=E(tv,"Object.keys((g.answers||{})['q'+g.meta.q]||{}).length");rounds++;log("round "+rounds+(ok?"":" STUCK")+" answers "+n2+(o2>2?" reveal overflows "+o2:""));click(tv,"[data-act=next]");}
   await wait(200);}
  const sc=f=>JSON.stringify(E(f,"standings(g).map(t=>[t.team,t.total])"));await wait(1500);log("DONE rounds "+rounds+" of "+total+", crown picks "+picks);log("TV "+sc(tv));log("all phones agree "+ph.every(f=>sc(f)===sc(tv)));}
-if(P.get("live"))live(P.get("live"));else still(+P.get("w"),+P.get("h"),+(P.get("s")||1),P.get("m")||"screen",P.get("q")||"wreath",P.get("at")||"q");
+if(P.get("all"))P.get("all").split(";").forEach(x=>{const[at,q]=x.split(":");still(+P.get("w"),+P.get("h"),+(P.get("s")||1),P.get("m")||"screen",q||"wreath",at)});else if(P.get("live"))live(P.get("live"));else still(+P.get("w"),+P.get("h"),+(P.get("s")||1),P.get("m")||"screen",P.get("q")||"wreath",P.get("at")||"q");
 </script></body></html>
