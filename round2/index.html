@@ -159,6 +159,8 @@ input::placeholder{color:rgba(255,255,255,.3)}
 .pic.card{display:grid;place-items:center;min-height:120px;font-size:68px;font-weight:800;letter-spacing:-2px;color:var(--c);text-shadow:0 0 30px var(--c);border-color:var(--c);box-shadow:inset 0 0 40px -18px var(--c)}
 @media (min-width:860px){ body.screen .pic.card{font-size:110px;min-height:22vh} }
 
+.answers.cats{grid-template-columns:1fr 1fr!important;gap:10px}.answers.cats .ans{padding:14px 10px;font-size:16px}
+
 /* ---- Christmas edition ---- */
 #snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:snow linear infinite}
@@ -578,7 +580,7 @@ function vReady(){ const m = g.meta, ci = QCAT[m.q-1], c = CATS[ci], crown = (m.
 function vPick(){ const m = g.meta, pk = picker(), mine = !!(me() && pk && me().team === pk.team);
   return `<div class="top">${vWhere()}<span class="pill dbl">${PICKS[pk ? pk.why : "last"][0]}</span>${mult(m.q) > 1 ? `<span class="pill dbl">Double points</span>` : ""}</div>
   <h2 class="prompt" style="margin-top:18px">${mine ? PICKS[pk.why][2] + ". Pick the category." : pk ? esc(pk.team) + " " + PICKS[pk.why][1] + ". They pick the category." : "Picking the category"}</h2>
-  ${mine ? `<div class="answers">${CATS.map((c, i) => !findCat(m.q, i) ? "" : `<button class="ans" style="--c:${c.c}" data-act="pickCat" data-v="${i}"><b>${c.ab}</b><span>${c.k}</span></button>`).join("")}</div>` : vBadges(CATS.map((_, i) => i), true)}
+  ${mine ? `<div class="answers cats">${CATS.map((c, i) => !findCat(m.q, i) ? "" : `<button class="ans" style="--c:${c.c}" data-act="pickCat" data-v="${i}"><b>${c.ab}</b><span>${c.k}</span></button>`).join("")}</div>` : vBadges(CATS.map((_, i) => i), true)}
   <div class="bar"><i id="pickBar"></i></div>`; }
 function vAnswers(reveal){
   const m = g.meta, Q = QUESTIONS[m.q-1], mine = myChoice(), counts = {};
